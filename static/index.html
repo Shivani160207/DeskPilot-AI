@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>DeskPilot AI · Employee service desk</title>
+ <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+ <main class="workspace">
+  <aside class="sidebar">
+   <div class="brand"><span class="brand-icon">D</span><div><strong>DeskPilot<span class="accent">.</span></strong><small>Employee services</small></div></div>
+   <div class="sidebar-label">WORKSPACE</div>
+   <button class="nav selected" id="new-chat">＋ &nbsp; New conversation</button>
+   <button class="nav" id="open-ticket">↗ &nbsp; Create support ticket</button>
+   <div class="sidebar-label sidebar-gap">KNOWLEDGE BASE</div>
+   <div class="knowledge"><span>HR</span><div>HR handbook<small>Leave, benefits, hybrid work</small></div></div>
+   <div class="knowledge"><span>IT</span><div>IT service policies<small>Access, devices, security</small></div></div>
+   <div class="spacer"></div>
+   <div class="sidebar-note"><span class="status-dot"></span> <span id="mode-label">Connecting…</span></div>
+   <div class="user-context"><div class="avatar" id="avatar">E</div><div><strong id="employee-label">Not signed in</strong><small>Synthetic demo workspace</small></div><button id="logout" class="icon-button" title="Sign out" aria-label="Sign out">↪</button></div>
+  </aside>
+  <section class="main-panel">
+   <header class="topbar"><div><div class="breadcrumb">Service desk / Assistant</div><h1>Employee helpdesk</h1></div><div class="security-status"><span class="status-dot"></span> Guardrails active</div></header>
+   <section class="conversation" id="conversation" aria-live="polite">
+    <div class="intro" id="intro">
+      <div class="intro-emblem">D<span>.</span></div>
+      <p class="eyebrow">MERIDIAN LABS · DEMO</p>
+      <h2>How can I help today?</h2>
+      <p>Ask about HR and IT policies, check your leave balance, or request support.</p>
+      <div class="suggestions">
+       <button data-question="What is the annual leave policy?"><strong>Annual leave policy</strong><span>HR handbook →</span></button>
+       <button data-question="How many annual leave days do I have left?"><strong>My leave balance</strong><span>Employee data →</span></button>
+       <button data-question="How do I reset my password?"><strong>Reset my password</strong><span>IT service policy →</span></button>
+       <button data-question="My laptop isn't working. Create a ticket."><strong>Report a laptop issue</strong><span>Service desk →</span></button>
+      </div>
+    </div>
+   </section>
+   <form class="composer" id="chat-form">
+    <div class="input-wrap">
+     <textarea id="message" rows="2" maxlength="1000" placeholder="Ask a question about HR or IT…" required aria-label="Your question"></textarea>
+     <div class="composer-actions">
+       <button type="button" id="mic" class="icon-button mic" title="Speak a question" aria-label="Speak a question">🎙</button>
+       <button type="submit" id="send" class="send" aria-label="Send question">Send <span>↑</span></button>
+     </div>
+    </div>
+    <div class="composer-footer"><span id="voice-status">Voice input available in supported browsers.</span><label><input id="speak" type="checkbox"> Read AI-generated answers aloud</label></div>
+   </form>
+  </section>
+  <aside class="details-panel">
+   <h2>Request activity</h2>
+   <p class="muted">Operational events for the latest response, not private model reasoning.</p>
+   <div class="activity-empty" id="activity-empty">Ask a question to see the route and security checks.</div>
+   <ol id="activity" class="activity"></ol>
+   <section class="sources-panel"><h2>Sources</h2><p class="muted">Verified excerpts from retrieved policies.</p><div id="sources"><div class="activity-empty">No policy sources yet.</div></div></section>
+   <div class="details-metrics" id="metrics"></div>
+  </aside>
+ </main>
+ <dialog id="login-dialog">
+  <form id="login-form">
+   <div class="brand login-brand"><span class="brand-icon">D</span><strong>DeskPilot<span class="accent">.</span></strong></div>
+   <h2>Sign in to the demo</h2>
+   <p class="muted">Use a fictional employee account. No real employee data is stored.</p>
+   <label for="employee">Employee account</label>
+   <select id="employee"><option>E102</option><option>E103</option></select>
+   <label for="pin">Demo PIN</label>
+   <input id="pin" type="password" required autocomplete="current-password" placeholder="See README for demo PIN">
+   <div id="login-error" class="form-error" role="alert"></div>
+   <button class="primary" type="submit">Sign in</button>
+   <p class="muted tiny">Local sample: E102 / demo102 · E103 / demo103 (unless changed).</p>
+  </form>
+ </dialog>
+ <dialog id="ticket-dialog">
+  <form id="ticket-form">
+   <div class="modal-title"><h2>Create a support ticket</h2><button type="button" class="icon-button" id="close-ticket" aria-label="Close ticket dialog">×</button></div>
+   <p class="muted">Review your request before creating it in the mock service desk.</p>
+   <label for="ticket-category">Category</label><select id="ticket-category"><option>IT</option><option>HR</option></select>
+   <label for="ticket-summary">Summary</label><textarea id="ticket-summary" rows="4" maxlength="500" minlength="3" required placeholder="Describe the issue without including confidential information."></textarea>
+   <div id="ticket-error" class="form-error" role="alert"></div>
+   <button class="primary" type="submit">Confirm and create ticket</button>
+  </form>
+ </dialog>
+ <script src="/static/app.js" defer></script>
+</body>
+</html>

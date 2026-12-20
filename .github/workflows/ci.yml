@@ -1,0 +1,47 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: deskpilot
+          POSTGRES_USER: deskpilot_owner
+          POSTGRES_PASSWORD: owner-local-demo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U deskpilot_owner -d deskpilot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      AI_MODE: offline
+      TEST_ADMIN_DATABASE_URL: postgresql://deskpilot_owner:owner-local-demo@localhost:5432/deskpilot
+      TEST_MCP_DATABASE_URL: postgresql://mcp_reader:reader-local-demo@localhost:5432/deskpilot
+      TEST_TICKET_DATABASE_URL: postgresql://ticket_writer:writer-local-demo@localhost:5432/deskpilot
+      MCP_DATABASE_URL: postgresql://mcp_reader:reader-local-demo@localhost:5432/deskpilot
+      TICKET_DATABASE_URL: postgresql://ticket_writer:writer-local-demo@localhost:5432/deskpilot
+      SESSION_SECRET: ci-test-session-secret-longer-than-thirty-two
+      CHROMA_PATH: /tmp/deskpilot-chroma
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: python scripts/seed_test_db.py
+      - run: python -m pytest -q
+      - run: python -m scripts.evaluate --include-db --output evaluation-results-ci.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation-results
+          path: evaluation-results-ci.json
