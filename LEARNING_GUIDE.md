@@ -81,7 +81,7 @@ Read: static/app.js, deskpilot/voice.py, deskpilot/api.py, tests/test_openai_pro
 
 A unit test isolates a small behavior, e.g. redaction. An integration test checks components interacting, e.g. MCP subprocess → real PostgreSQL → answer. Evaluation runs realistic questions and checks the observed answer/status/source/route. Never substitute expected values for measured output.
 
-The offline evaluation reports 12 passed, 0 failed, and 1 skipped; real OpenAI and real PostgreSQL paths must still be validated. Five provider contract tests verify the expected interfaces using an explicit stub, not real model calls. Run the full CI and the live evaluation, inspect failures, and save actual output. Latency is measured per request and is environment-specific, not a universal benchmark.
+The first local-only evaluation reported 12 passed, 0 failed and 1 skipped. The full CI evaluation subsequently passed 13/13 with a real PostgreSQL service, and the live OpenAI evaluation passed 13/13. Five provider contract tests use an explicit stub; these are separate from the live OpenAI evaluation. Review the actual JSON reports and rerun the evaluation when making changes. Latency is measured per request and is environment-specific, not a universal benchmark.
 
 Read: tests/cases.py, tests/test_integration.py, scripts/evaluate.py.
 
@@ -110,7 +110,7 @@ Answer each in your own words while showing a specific file or test.
 11. Why do the text and voice interfaces share the same endpoint?
 12. Why do you require confirmation before creating a ticket?
 13. What's the difference between offline baseline and live OpenAI mode?
-14. Which tests need a real Postgres service, and why were they skipped locally?
+14. Which tests need a real Postgres service, why were they skipped in the first local run, and how did CI verify the database route?
 15. What are the most important improvements for production?
 
 ### Strong concise explanation

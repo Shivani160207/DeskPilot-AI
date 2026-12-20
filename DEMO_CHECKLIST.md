@@ -3,17 +3,19 @@
 ## Before recording
 
 - [ ] Repository is accessible to reviewers; no API key, .env, real personal data, or private credentials committed.
-- [ ] Docker Compose starts both services and port 8000 loads.
-- [ ] GitHub Actions all tests pass, including three PostgreSQL integrations.
-- [ ] OpenAI-mode RAG returns genuine, relevant excerpts, correct IDs and exact source metadata.
-- [ ] E102's own balance is retrieved through MCP and matches the seed records.
-- [ ] Cross-employee and sensitive-data requests are blocked without an MCP employee lookup.
-- [ ] Both prompt-injection attempts are blocked.
-- [ ] Unsupported relocation question abstains.
-- [ ] Actual voice transcript and spoken reply work in the browser; a spoken injection is also refused.
-- [ ] Confirming ticket creates a real mock ticket record and ID.
-- [ ] Run live evaluation and include actual results in README (update the development status and table).
-- [ ] Verify responsive browser layout, links, README rendering and no secrets visible.
+- [x] Docker Compose starts both services and port 8000 loads.
+- [x] GitHub Actions all tests pass, including three PostgreSQL integrations.
+- [x] OpenAI-mode RAG returns genuine, relevant excerpts, correct IDs and exact source metadata.
+- [x] E102's own balance is retrieved through MCP and matches the seed records.
+- [x] Cross-employee and sensitive-data requests are blocked without an MCP employee lookup.
+- [x] Both prompt-injection attempts are blocked.
+- [x] Unsupported relocation question abstains.
+- [x] Actual voice transcript and spoken reply work in the browser (developer confirmed).
+- [ ] Record a real spoken prompt-injection refusal in the Loom demonstration.
+- [x] Confirming ticket creates a real mock ticket record and ID.
+- [x] Run live evaluation and include actual results in README (update the development status and table).
+- [x] Desktop browser UI observed.
+- [ ] Review repository README rendering, mobile layout if time permits, and ensure no secrets are visible.
 - [ ] Confirm Loom is under 5 minutes and accessible to reviewers.
 - [ ] Be ready to explain the decisions in LEARNING_GUIDE.md.
 
